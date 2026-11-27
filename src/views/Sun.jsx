@@ -9,6 +9,11 @@ import BigValue from "../components/BigValue";
 import Card from "../components/Card";
 import { useWeatherData } from "../hooks/useWeatherData";
 
+// 768px WebP (~66 KB, was a ~960 KB PNG). The .webp extension lets Cloudflare
+// edge-cache it. Also preloaded in index.html.
+const SUN_IMAGE_URL =
+  "https://space-api.fcc.lol/sun/image.webp?wavelength=304&size=768";
+
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -85,7 +90,7 @@ function Sun({ theme }) {
       </Card>
       <ImageCard theme={theme} type="compact" padding="0">
         <Image
-          src="https://space-api.fcc.lol/sun/image?wavelength=304"
+          src={SUN_IMAGE_URL}
           placeholderBackgroundColor={theme.secondary}
           placeholderSize="75%"
           aspectRatio="auto"

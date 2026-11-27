@@ -39,7 +39,7 @@ const StyledImage = styled.img`
   object-position: center center;
   opacity: ${(props) => (props.$isLoaded ? 1 : 0)};
   filter: ${(props) => (props.$isLoaded ? "blur(0px)" : "blur(10px)")};
-  transition: opacity 0.6s ease-out, filter 0.6s ease-out;
+  transition: opacity 0.2s ease-out, filter 0.2s ease-out;
   transform: scale(${(props) => props.$zoom});
 `;
 

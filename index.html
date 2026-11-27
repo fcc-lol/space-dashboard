@@ -15,8 +15,15 @@
     />
     <title>Space Dashboard</title>
     <script>
-      // Moon page: start the texture download and API request right away,
-      // in parallel with the JS bundle, instead of after React mounts.
+      // Start each page's slow downloads right away, in parallel with the
+      // JS bundle, instead of after React mounts.
+      if (location.pathname === "/" || location.pathname.startsWith("/sun")) {
+        var s = document.createElement("link");
+        s.rel = "preload";
+        s.as = "image";
+        s.href = "https://space-api.fcc.lol/sun/image.webp?wavelength=304&size=768";
+        document.head.appendChild(s);
+      }
       if (location.pathname.startsWith("/moon")) {
         var l = document.createElement("link");
         l.rel = "preload";
