@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import styled from "styled-components";
 import MoonPhase from "../components/MoonPhase";
 import MoonProgress from "../components/MoonProgress";
-import Image from "../components/Image";
+import MoonRender from "../components/MoonRender";
 import Table from "../components/Table";
 import BigValue from "../components/BigValue";
 import Card from "../components/Card";
@@ -110,7 +110,7 @@ function Moon({ theme }) {
         <BigValue
           theme={theme}
           label="Rise"
-          value={moonData?.times?.rise || "00:00"}
+          value={moonData ? moonData.times.rise || "None today" : "00:00"}
           loading={moonLoading || !moonData}
         />
       </Card>
@@ -118,7 +118,7 @@ function Moon({ theme }) {
         <BigValue
           theme={theme}
           label="Highest over NYC"
-          value={moonData?.times?.upperTransit || "00:00"}
+          value={moonData ? moonData.times.upperTransit || "None today" : "00:00"}
           loading={moonLoading || !moonData}
         />
       </Card>
@@ -126,18 +126,16 @@ function Moon({ theme }) {
         <BigValue
           theme={theme}
           label="Set"
-          value={moonData?.times?.set || "00:00"}
+          value={moonData ? moonData.times.set || "None today" : "00:00"}
           loading={moonLoading || !moonData}
         />
       </Card>
       <ImageCard theme={theme} type="compact" padding="0">
-        <Image
-          src={moonLoading || !moonData ? "" : (moonData.images?.standard?.url ?? "")}
-          placeholderBackgroundColor={theme.secondary}
-          placeholderSize="75%"
-          aspectRatio="auto"
+        <MoonRender
+          fraction={moonData?.phase?.fraction}
+          brightLimbAngle={moonData?.phase?.brightLimbAngle}
+          placeholder={theme.secondary}
           size="80%"
-          zoom={1.12}
         />
       </ImageCard>
       <GridSection>
