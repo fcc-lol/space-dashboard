@@ -8,3 +8,10 @@
   RewriteRule . /index.html [L]
 </IfModule>
 
+
+# Always revalidate the HTML so deploys show up immediately (hashed assets stay cached)
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
