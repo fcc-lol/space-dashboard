@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 
-// Renders the current moon phase locally: a NASA LRO full-moon texture
+// Renders the moon phase from space-api data: a NASA LRO full-moon texture
 // (public/moon.jpg, public domain) with the unlit part shaded in SVG.
-// No network request beyond the bundled texture, so it shows instantly.
+// (NASA SVS no longer allows hotlinking its Dial-a-Moon frames.)
 
 const Container = styled.div`
   display: flex;
@@ -63,7 +63,7 @@ function MoonRender({ fraction, brightLimbAngle, size = "80%", placeholder }) {
           src="/moon.jpg"
           alt="Current moon phase"
           onLoad={() => setIsLoaded(true)}
-          $isLoaded={isLoaded}
+          $isLoaded={isLoaded && ready}
         />
         {ready && (
           <Shadow viewBox="-50 -50 100 100" aria-hidden="true">
