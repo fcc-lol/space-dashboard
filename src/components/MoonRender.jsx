@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import styled from "styled-components";
 
 // Renders the moon phase from space-api data: a NASA LRO full-moon texture
-// (public/moon.jpg, public domain) with the unlit part shaded in SVG.
+// (public/moon.webp, public domain) with the unlit part shaded in SVG.
 // (NASA SVS no longer allows hotlinking its Dial-a-Moon frames.)
 
 const Container = styled.div`
@@ -29,7 +29,7 @@ const Texture = styled.img`
   width: 100%;
   height: 100%;
   opacity: ${(props) => (props.$isLoaded ? 1 : 0)};
-  transition: opacity 0.6s ease-out;
+  transition: opacity 0.2s ease-out;
 `;
 
 const Shadow = styled.svg`
@@ -60,7 +60,7 @@ function MoonRender({ fraction, brightLimbAngle, size = "80%", placeholder }) {
     <Container>
       <Disc $size={size} $placeholder={placeholder}>
         <Texture
-          src="/moon.jpg"
+          src="/moon.webp"
           alt="Current moon phase"
           onLoad={() => setIsLoaded(true)}
           $isLoaded={isLoaded && ready}
